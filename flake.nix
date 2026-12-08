@@ -5,7 +5,7 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # Home manager
@@ -20,7 +20,6 @@
       url = "github:Abidan-Archive/archive/prod";
       flake = false;
     };
-    nixpkgs-php.url = "github:nixos/nixpkgs/8c259fc0dd1f3ccc1aaf4f9156ab16b7328b5a4f";
   };
 
   outputs = {
@@ -39,17 +38,6 @@
       specialArgs = {inherit inputs outputs;};
       modules = [
         inputs.sops-nix.nixosModules.sops
-        {
-          nixpkgs.overlays = [
-            (final: prev: let
-              system = prev.stdenv.hostPlatform.system;
-              patchedPkgs = inputs.nixpkgs-php.legacyPackages.${system};
-            in {
-              php83 = patchedPkgs.php83;
-              php83Packages = patchedPkgs.php83Packages;
-            })
-          ];
-        }
         ./configuration.nix
       ];
       # home-manager.useGlobalPkgs = true;
