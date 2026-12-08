@@ -14,6 +14,7 @@ The Laravel application is maintained in [`Abidan-Archive/archive`](https://gith
 - `modules/nginx.nix`: virtual hosts, redirects, TLS, and status endpoint.
 - `modules/archive.nix`: Laravel PHP-FPM, queue worker, storage directories, and OIDC environment paths.
 - `modules/databases.nix`: MariaDB, Meilisearch, and Redis.
+- `modules/backups.nix`: optional database and persistent-file recovery bundles; see [backup setup and restoration](docs/backups.md).
 - `modules/monitoring.nix`: Linode Longview.
 - `modules/mediawiki.nix`: wiki, extensions, OIDC login, and username-sync logging.
 - `mediawiki/AbidanUsernameSync`: login-time username synchronization extension and disposable SQLite integration tests.
