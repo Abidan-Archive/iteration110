@@ -61,8 +61,14 @@ in {
         enableACME = true;
         globalRedirect = domain;
       };
-      # The current live wiki proxy, will change to the new wiki after migration/testing.
-      "wiki.${domain}" = {
+      "next.${domain}" = {
+        forceSSL = true;
+        enableACME = true;
+        globalRedirect = "wiki.${domain}";
+        redirectCode = 302;
+      };
+      # Keep the deprecated wiki available through its existing upstream.
+      "legacy.${domain}" = {
         forceSSL = true;
         enableACME = true;
         locations."/" = {

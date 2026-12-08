@@ -6,7 +6,7 @@
 in {
   inherit app domain srv hostDir;
   dataDir = "${hostDir}/${domain}";
-  wikiDomain = "next.${domain}";
+  wikiDomain = "wiki.${domain}";
   administrator = "telariel";
   deployer = "abidan-deploy";
   deploymentAuthorizedKeys = [
