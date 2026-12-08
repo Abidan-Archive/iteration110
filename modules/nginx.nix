@@ -67,7 +67,7 @@ in {
         globalRedirect = "wiki.${domain}";
         redirectCode = 302;
       };
-      # Keep the deprecated wiki available through its existing upstream.
+      # legacy.${domain} exposes the deprecated wiki at its original upstream.
       "legacy.${domain}" = {
         forceSSL = true;
         enableACME = true;
