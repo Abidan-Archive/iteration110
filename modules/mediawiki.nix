@@ -2,10 +2,10 @@
   inherit (import ../settings.nix {inherit pkgs;}) domain wikiDomain;
   clientSecretPath = config.sops.secrets.MEDIAWIKI_OAUTH_CLIENT_SECRET.path;
 in {
-  services.phpfpm.pools.mediawiki.phpOptions = ''
-    upload_max_filesize = 500M
-    post_max_size = 512M
-  '';
+  services.phpfpm.pools.mediawiki.phpOptions = {
+    upload_max_filesize = "500M";
+    post_max_size = "512M";
+  };
   services.mediawiki = {
     enable = true;
     name = "Abidan Archive Wiki";
