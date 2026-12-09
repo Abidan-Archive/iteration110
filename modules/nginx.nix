@@ -77,6 +77,17 @@ in {
           extraConfig = ''
             proxy_ssl_verify off;
             proxy_set_header Host wiki.abidanarchive.com;
+
+            # Request uncompressed HTML so links can be rewritten.
+            proxy_set_header Accept-Encoding "";
+
+            # Keep the old wiki's redirects and HTML links on legacy.
+            proxy_redirect https://wiki.${domain}/ https://legacy.${domain}/;
+            proxy_redirect http://wiki.${domain}/ https://legacy.${domain}/;
+            sub_filter_once off;
+            sub_filter 'https://wiki.${domain}' 'https://legacy.${domain}';
+            sub_filter 'http://wiki.${domain}' 'https://legacy.${domain}';
+            sub_filter '//wiki.${domain}' '//legacy.${domain}';
           '';
         };
       };
