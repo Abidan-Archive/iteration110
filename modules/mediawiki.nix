@@ -40,12 +40,12 @@ in {
     extensions = {
       AbidanUsernameSync = ../mediawiki/AbidanUsernameSync;
       PluggableAuth = pkgs.fetchzip {
-        url = "https://extdist.wmflabs.org/dist/extensions/PluggableAuth-REL1_45-2bf2ad2.tar.gz";
-        hash = "sha256-79myI1DX6B2YLmXSphdtVwb6pxe8lh5ZKRLogVxMHV4=";
+        url = "https://extdist.wmflabs.org/dist/extensions/PluggableAuth-REL1_45-2f06e34.tar.gz";
+        hash = "sha256-yEFCPSieSciKgG2wbmygL/sr+QMqbJaLha88bfdz43o=";
       };
       OpenIDConnect = pkgs.fetchzip {
-        url = "https://extdist.wmflabs.org/dist/extensions/OpenIDConnect-REL1_45-0f501b2.tar.gz";
-        hash = "sha256-mLJgYw/Iq1yrt/YR90dzWDL0umyNapFBDBoovGllkJA=";
+        url = "https://extdist.wmflabs.org/dist/extensions/OpenIDConnect-REL1_45-f33de0d.tar.gz";
+        hash = "sha256-J9XtybwTQCfRBREZEOqrBc9I+IxngGIveGjPC4DPuTw=";
       };
       Spoilers = pkgs.fetchzip {
         url = "https://github.com/Telshin/Spoilers/archive/e092f1ce2117c85c9d97cc9315e6b9445001fa1d.tar.gz";
