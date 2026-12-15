@@ -2,6 +2,9 @@
   inherit (import ../settings.nix {inherit pkgs;}) domain wikiDomain;
   clientSecretPath = config.sops.secrets.MEDIAWIKI_OAUTH_CLIENT_SECRET.path;
 in {
+  # Allow deployment-time database updates while web/API editing is frozen.
+  systemd.services.mediawiki-init.environment.MEDIAWIKI_DEPLOYMENT_INIT = "1";
+
   services.phpfpm.pools.mediawiki.phpOptions = {
     upload_max_filesize = "500M";
     post_max_size = "512M";
@@ -42,6 +45,10 @@ in {
       Cite = null;
     };
     extraConfig = /* php */''
+      if ( PHP_SAPI !== 'cli' || getenv( 'MEDIAWIKI_DEPLOYMENT_INIT' ) !== '1' ) {
+          $wgReadOnly = 'Editing is temporarily disabled while recent automated changes are reviewed and contribution guidelines are discussed. If you\'d like to contribute to the discussion, please join the community discord linked in the archive.';
+      }
+
       $wgVectorNightMode['beta'] = true;
       $wgVectorNightMode['logged_out'] = true;
       $wgVectorNightMode['logged_in'] = true;
